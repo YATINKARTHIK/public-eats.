@@ -1,85 +1,401 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PUBLIC Eats</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>PUBLIC Eats | Chennai</title>
+
 <style>
-body{margin:0;background:#f7f9fc;color:#172b4d;font-family:Arial}
-header{background:white;padding:18px;font-size:23px;font-weight:bold}
-header span{color:#ff6b1a}
-main{max-width:450px;margin:auto;padding:22px}
-h1{font-size:29px}
-p{color:#78849a;line-height:1.5}
-.card{background:white;border:1px solid #e8edf5;border-radius:17px;padding:18px;margin:13px 0}
-button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#315ef4;color:white;font-size:16px;font-weight:bold}
-input{width:100%;padding:13px;box-sizing:border-box;margin:8px 0 14px;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.portal{background:white;color:#172b4d;border:1px solid #e8edf5;text-align:left}
-.hidden{display:none}
-.back{background:transparent;color:#315ef4;text-align:left}
+:root {
+  --blue:#315EF4;
+  --orange:#FF6B1A;
+  --navy:#172B4D;
+  --bg:#F7F9FC;
+  --white:#FFFFFF;
+  --muted:#78849A;
+  --border:#E8EDF5;
+  --green:#16A36A;
+  --shadow:0 8px 28px rgba(23,43,77,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:70px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 17px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:21px;
+  font-weight:900;
+}
+.brand-name span{color:var(--orange)}
+.brand-logo{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:#EEF2FF;
+  display:grid;
+  place-items:center;
+}
+.brand-logo svg{width:34px;height:34px}
+.icon-button{
+  background:#EEF2FF;
+  color:var(--blue);
+  border:0;
+  border-radius:12px;
+  padding:11px;
+}
+.page{
+  max-width:540px;
+  margin:auto;
+  padding:22px 17px 60px;
+}
+.hidden{display:none!important}
+h1{font-size:29px;margin:10px 0}
+h2{font-size:21px;margin:9px 0}
+h3{font-size:17px;margin:8px 0}
+p{color:var(--muted);line-height:1.55}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:19px;
+  margin:14px 0;
+  box-shadow:var(--shadow);
+}
+.primary{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:700;
+}
+.secondary{
+  background:#EEF2FF;
+  color:var(--blue);
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:700;
+}
+.orange-button{
+  background:var(--orange);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:700;
+}
+.full{width:100%;margin-top:10px}
+.portal{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:left;
+  padding:17px;
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+  border-radius:17px;
+  margin:12px 0;
+}
+.portal-icon{
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:#EEF2FF;
+  font-size:25px;
+}
+.portal strong{display:block;font-size:16px}
+.portal small{display:block;color:var(--muted);margin-top:5px}
+.portal-arrow{
+  margin-left:auto;
+  color:var(--blue);
+  font-size:23px;
+}
+.hero{
+  text-align:center;
+  padding:27px 10px 18px;
+}
+.hero-logo{
+  width:110px;
+  height:110px;
+  background:#EEF2FF;
+  border-radius:30px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+}
+.hero-logo svg{width:83px;height:83px}
+.hero h1{font-size:32px;line-height:1.15}
+.hero h1 span{color:var(--orange)}
+.hero p{max-width:330px;margin:10px auto}
+.pill{
+  display:inline-block;
+  background:#FFF1E8;
+  color:#C45112;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:20px 0;
+}
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:18px 0;
+}
+input,textarea,select{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  background:white;
+  margin:7px 0 14px;
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+}
+.back{
+  background:transparent;
+  border:0;
+  color:var(--blue);
+  padding:8px 0;
+  font-weight:700;
+}
+.status{
+  color:var(--blue);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
 </style>
 </head>
+
 <body>
-<header>🛍️ PUBLIC <span>Eats</span></header>
-<main>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">
+      <svg viewBox="0 0 50 50" fill="none">
+        <path d="M10 17h30l-3 27H13L10 17Z" fill="#315EF4"/>
+        <path d="M17 17c0-13 16-13 16 0"
+          stroke="#315EF4" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M17 29c4-7 12-7 16 0"
+          stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 24c-5-6 5-7 0-15"
+          stroke="#FF6B1A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 35h10" stroke="white" stroke-width="2.5"
+          stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-name">PUBLIC <span>Eats</span></div>
+  </div>
+  <button class="icon-button" onclick="toggleTheme()">☼</button>
+</header>
+
+<main class="page">
 
 <section id="welcome">
-<h1>Welcome to PUBLIC Eats!</h1>
-<p>Order local. Eat happy. Delivered to you.</p>
-<h2>Continue as</h2>
-<button class="portal" onclick="show('customer')">🛍️ Customer</button>
-<button class="portal" onclick="show('seller')">🏪 Seller</button>
-<button class="portal" onclick="show('partner')">🛵 Delivery Partner</button>
+  <div class="hero">
+    <div class="hero-logo">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M17 36h66l-7 55H24l-7-55Z" fill="#315EF4"/>
+        <path d="M32 36c0-29 36-29 36 0"
+          stroke="#315EF4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M33 60c8-17 26-17 34 0"
+          stroke="white" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 48c-12-14 12-17 0-34"
+          stroke="#FF6B1A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M39 72h22"
+          stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div style="margin-top:20px">
+      <span class="pill">CHENNAI • INDIA</span>
+    </div>
+    <h1>Welcome to<br>PUBLIC <span>Eats</span></h1>
+    <p>Discover local food, support local shops and enjoy easy delivery.</p>
+  </div>
+
+  <div class="card">
+    <h2>How would you like to continue?</h2>
+    <p class="small">Choose your account type to get started.</p>
+
+    <button class="portal" onclick="showPage('customerLogin')">
+      <div class="portal-icon">🛍️</div>
+      <div>
+        <strong>Customer</strong>
+        <small>Explore shops and order food</small>
+      </div>
+      <span class="portal-arrow">›</span>
+    </button>
+
+    <button class="portal" onclick="showPage('sellerLogin')">
+      <div class="portal-icon">🏪</div>
+      <div>
+        <strong>Seller</strong>
+        <small>Manage your shop and dishes</small>
+      </div>
+      <span class="portal-arrow">›</span>
+    </button>
+
+    <button class="portal" onclick="showPage('partnerLogin')">
+      <div class="portal-icon">🛵</div>
+      <div>
+        <strong>Delivery Partner</strong>
+        <small>Accept and deliver orders</small>
+      </div>
+      <span class="portal-arrow">›</span>
+    </button>
+  </div>
+
+  <div class="footer">
+    PUBLIC Eats • Made for local businesses
+    <br>© 2026 PUBLIC Eats
+  </div>
 </section>
 
-<section id="customer" class="hidden">
-<button class="back" onclick="show('welcome')">← Back</button>
-<div class="card">
-<h1>Customer login</h1>
-<button onclick="googleLogin()">Continue with Google</button>
-<p>Or login with phone number</p>
-<input id="phone" placeholder="+91 phone number">
-<div id="recaptcha-container"></div>
-<button onclick="sendOTP()">Send OTP</button>
-<input id="otp" placeholder="Enter OTP">
-<button onclick="verifyOTP()">Verify OTP</button>
-<p id="customerMessage"></p>
-</div>
+<!-- PART 2 WILL CONTINUE BELOW THIS LINE -->
+
+
+<!-- PUBLIC EATS PART 2: CUSTOMER -->
+
+<section id="customerLogin" class="hidden">
+  <button class="back" onclick="showPage('welcome')">← Back</button>
+  <div class="card">
+    <h1>Customer Login</h1>
+    <p>Welcome to PUBLIC Eats!</p>
+
+    <button class="primary full" onclick="googleLogin()">
+      Continue with Google
+    </button>
+
+    <div class="divider"></div>
+
+    <label>Phone number</label>
+    <input id="customerPhone" type="tel" placeholder="+91 9876543210">
+
+    <div id="recaptcha-container"></div>
+    <button class="primary full" onclick="sendCustomerOTP()">Send OTP</button>
+
+    <div id="otpBox" class="hidden">
+      <label>Enter OTP</label>
+      <input id="customerOTP" inputmode="numeric" placeholder="6-digit OTP">
+      <button class="primary full" onclick="verifyCustomerOTP()">Verify OTP</button>
+    </div>
+    <p id="customerMessage" class="status"></p>
+  </div>
 </section>
 
-<section id="seller" class="hidden">
-<button class="back" onclick="show('welcome')">← Back</button>
-<div class="card">
-<h1>Seller login</h1>
-<input id="sellerEmail" placeholder="Seller email">
-<input id="sellerPassword" type="password" placeholder="Password">
-<button onclick="staffLogin('seller')">Login</button>
-<p id="sellerMessage"></p>
-</div>
+<section id="customerHome" class="hidden">
+  <span class="pill">CUSTOMER</span>
+  <h1>Explore your city 🍽️</h1>
+  <p id="customerWelcome">Welcome to PUBLIC Eats!</p>
+
+  <input placeholder="Search shops and dishes..." oninput="searchShops(this.value)">
+
+  <nav>
+    <button class="primary" onclick="showPage('customerHome')">Explore</button>
+    <button class="secondary" onclick="showPage('customerOrders')">Orders</button>
+    <button class="secondary" onclick="showPage('customerSupport')">Support</button>
+    <button class="secondary" onclick="showPage('customerSettings')">Settings</button>
+  </nav>
+
+  <div class="card empty">
+    <div style="font-size:45px">🍴</div>
+    <h2>No restaurants available yet</h2>
+    <p>We're waiting for local sellers to join PUBLIC Eats. Approved shops will appear here.</p>
+  </div>
+
+  <div class="card">
+    <h3>Own a food business?</h3>
+    <button class="orange-button full" onclick="showPage('sellerApplication')">Become a seller</button>
+  </div>
+
+  <div class="card">
+    <h3>Want to deliver?</h3>
+    <button class="secondary full" onclick="showPage('partnerApplication')">Become a delivery partner</button>
+  </div>
+
+  <button class="primary full" onclick="customerLogout()">Logout</button>
 </section>
 
-<section id="partner" class="hidden">
-<button class="back" onclick="show('welcome')">← Back</button>
-<div class="card">
-<h1>Delivery Partner login</h1>
-<input id="partnerEmail" placeholder="Partner email">
-<input id="partnerPassword" type="password" placeholder="Password">
-<button onclick="staffLogin('partner')">Login</button>
-<p id="partnerMessage"></p>
-</div>
+<section id="customerOrders" class="hidden">
+  <button class="back" onclick="showPage('customerHome')">← Back</button>
+  <div class="card empty">
+    <div style="font-size:40px">📦</div>
+    <h2>My orders</h2>
+    <p>Your order history and delivery tracking will appear here.</p>
+  </div>
 </section>
 
-<section id="home" class="hidden">
-<h1>Explore</h1>
-<div class="card">
-<h2>No restaurants available yet 🍽️</h2>
-<p>We're waiting for local sellers to join PUBLIC Eats.</p>
-</div>
-<button onclick="logout()">Logout</button>
+<section id="customerSupport" class="hidden">
+  <button class="back" onclick="showPage('customerHome')">← Back</button>
+  <div class="card">
+    <h1>Customer Support 💬</h1>
+    <textarea id="supportText" rows="5" placeholder="How can we help?"></textarea>
+    <button class="primary full" onclick="sendSupport()">Send request</button>
+    <p id="supportStatus" class="status"></p>
+  </div>
 </section>
 
+<section id="customerSettings" class="hidden">
+  <button class="back" onclick="showPage('customerHome')">← Back</button>
+  <div class="card">
+    <h1>Settings ⚙️</h1>
+    <button class="secondary full" onclick="toggleTheme()">Switch theme</button>
+    <button class="primary full" onclick="customerLogout()">Logout</button>
+  </div>
+</section>
+
+<section id="sellerApplication" class="hidden">
+  <button class="back" onclick="showPage('customerHome')">← Back</button>
+  <div class="card">
+    <h1>Become a seller 🏪</h1>
+    <p>Full seller application form is coming in Part 4.</p>
+  </div>
+</section>
+
+<section id="partnerApplication" class="hidden">
+  <button class="back" onclick="showPage('customerHome')">← Back</button>
+  <div class="card">
+    <h1>Become a delivery partner 🛵</h1>
+    <p>Full partner application form is coming in Part 4.</p>
+  </div>
+</section>
+
+<!-- END OF PART 2 -->
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -87,81 +403,1499 @@ input{width:100%;padding:13px;box-sizing:border-box;margin:8px 0 14px;border:1px
 
 <script>
 const firebaseConfig = {
-apiKey:"AIzaSyAHg3Da1O3EruGNPuzap-8gl8H7KVf5oMI",
-authDomain:"public-eats.firebaseapp.com",
-databaseURL:"https://public-eats-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId:"public-eats",
-storageBucket:"public-eats.firebasestorage.app",
-messagingSenderId:"1036315188365",
-appId:"1:1036315188365:web:3b4a176b8ba7c0358c96c4",
-measurementId:"G-9W761PBV7M"
+  apiKey:"AIzaSyAHg3Da1O3EruGNPuzap-8gl8H7KVf5oMI",
+  authDomain:"public-eats.firebaseapp.com",
+  databaseURL:"https://public-eats-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"public-eats",
+  storageBucket:"public-eats.firebasestorage.app",
+  messagingSenderId:"1036315188365",
+  appId:"1:1036315188365:web:3b4a176b8ba7c0358c96c4",
+  measurementId:"G-9W761PBV7M"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
+const auth = firebase.auth();
 
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-}
-
-async function googleLogin(){
-try{
-const provider=new firebase.auth.GoogleAuthProvider();
-await auth.signInWithRedirect(provider);
-}catch(e){
-document.getElementById('customerMessage').textContent=e.message;
-}
+function showPage(id) {
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
 
-let confirmationResult;
-let verifier;
-
-async function sendOTP(){
-try{
-const phone=document.getElementById('phone').value.trim();
-if(!verifier){
-verifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'});
-}
-await verifier.render();
-confirmationResult=await auth.signInWithPhoneNumber(phone,verifier);
-document.getElementById('customerMessage').textContent="OTP sent!";
-}catch(e){
-document.getElementById('customerMessage').textContent=e.message;
-}
+async function googleLogin() {
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithRedirect(provider);
+  } catch(e) {
+    document.getElementById("customerMessage").textContent = e.message;
+  }
 }
 
-async function verifyOTP(){
-try{
-await confirmationResult.confirm(document.getElementById('otp').value);
-show('home');
-}catch(e){
-document.getElementById('customerMessage').textContent=e.message;
-}
+let otpConfirmation = null;
+let captcha = null;
+
+async function sendCustomerOTP() {
+  const phone = document.getElementById("customerPhone").value.trim();
+  try {
+    if(!/^\+[1-9]\d{7,14}$/.test(phone)) {
+      throw new Error("Enter your number with country code, e.g. +919876543210");
+    }
+    if(!captcha) {
+      captcha = new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal"});
+    }
+    await captcha.render();
+    otpConfirmation = await auth.signInWithPhoneNumber(phone,captcha);
+    document.getElementById("otpBox").classList.remove("hidden");
+    document.getElementById("customerMessage").textContent = "OTP sent!";
+  } catch(e) {
+    document.getElementById("customerMessage").textContent = e.message;
+  }
 }
 
-async function staffLogin(role){
-const email=document.getElementById(role+'Email').value.trim();
-const password=document.getElementById(role+'Password').value;
-try{
-await auth.signInWithEmailAndPassword(email,password);
-document.getElementById(role+'Message').textContent="Login verified. Role access is not configured yet.";
-await auth.signOut();
-}catch(e){
-document.getElementById(role+'Message').textContent=e.message;
-}
+async function verifyCustomerOTP() {
+  try {
+    await otpConfirmation.confirm(document.getElementById("customerOTP").value.trim());
+    showPage("customerHome");
+  } catch(e) {
+    document.getElementById("customerMessage").textContent = e.message;
+  }
 }
 
-async function logout(){
-await auth.signOut();
-show('welcome');
-}
-
-auth.getRedirectResult().then(result=>{
-if(result.user)show('home');
-}).catch(e=>{
-document.getElementById('customerMessage').textContent=e.message;
+auth.getRedirectResult().then(result => {
+  if(result.user) showPage("customerHome");
+}).catch(e => {
+  document.getElementById("customerMessage").textContent = e.message;
 });
+
+auth.onAuthStateChanged(user => {
+  if(user) {
+    document.getElementById("customerWelcome").textContent =
+      "Welcome, " + (user.displayName || "Customer") + "!";
+  }
+});
+
+async function customerLogout() {
+  await auth.signOut();
+  showPage("welcome");
+}
+
+function searchShops(value) {
+  if(value.trim()) {
+    alert("No approved shops found yet.");
+  }
+}
+
+function sendSupport() {
+  document.getElementById("supportStatus").textContent =
+    "Support ticket backend will be connected in a later part.";
+}
 </script>
-</body>
-</html>
+
+
+<script>
+/* PUBLIC Eats - PART 3 */
+
+(function () {
+  const seller = document.getElementById("sellerApplication");
+  const partner = document.getElementById("partnerApplication");
+
+  if (!seller || !partner) {
+    console.error("Part 3: Registration sections not found.");
+    return;
+  }
+
+  seller.innerHTML = `
+    <button class="back" onclick="showSection('customerHome')">
+      ← Back
+    </button>
+    <div class="card">
+      <h2>Become a Seller 🏪</h2>
+      <p>Apply to bring your shop to PUBLIC Eats.</p>
+
+      <form id="sellerForm">
+        <label>Shop name</label>
+        <input name="shopName" required placeholder="Your shop name">
+
+        <label>Owner name</label>
+        <input name="ownerName" required placeholder="Full name">
+
+        <label>Phone number</label>
+        <input name="phone" type="tel" required>
+
+        <label>Email</label>
+        <input name="email" type="email" required>
+
+        <label>Shop address</label>
+        <textarea name="address" required></textarea>
+
+        <label>FSSAI licence number</label>
+        <input name="fssai" required>
+
+        <label>GST number (if applicable)</label>
+        <input name="gst">
+
+        <label>Opening hours</label>
+        <input name="hours" placeholder="Example: 9 AM to 10 PM">
+
+        <button class="primary full" type="submit">
+          Submit Seller Application
+        </button>
+      </form>
+      <p id="sellerMessage" class="status"></p>
+    </div>
+  `;
+
+  partner.innerHTML = `
+    <button class="back" onclick="showSection('customerHome')">
+      ← Back
+    </button>
+    <div class="card">
+      <h2>Become a Delivery Partner 🛵</h2>
+      <p>Apply to deliver orders with PUBLIC Eats.</p>
+
+      <form id="partnerForm">
+        <label>Full name</label>
+        <input name="name" required>
+
+        <label>Phone number</label>
+        <input name="phone" type="tel" required>
+
+        <label>Email</label>
+        <input name="email" type="email" required>
+
+        <label>Service area</label>
+        <input name="area" required placeholder="Example: Mylapore">
+
+        <label>Vehicle type</label>
+        <select name="vehicle" required>
+          <option value="">Select vehicle</option>
+          <option>Motorcycle</option>
+          <option>Scooter</option>
+          <option>Bicycle</option>
+        </select>
+
+        <label>Driving licence status</label>
+        <select name="licence" required>
+          <option value="">Select status</option>
+          <option>Valid licence available</option>
+          <option>Not applicable for my vehicle</option>
+        </select>
+
+        <button class="primary full" type="submit">
+          Submit Partner Application
+        </button>
+      </form>
+      <p id="partnerMessage" class="status"></p>
+    </div>
+  `;
+
+  document.getElementById("sellerForm").onsubmit = function (e) {
+    e.preventDefault();
+    document.getElementById("sellerMessage").textContent =
+      "Application form ready! Secure submission will be connected in a later part.";
+  };
+
+  document.getElementById("partnerForm").onsubmit = function (e) {
+    e.preventDefault();
+    document.getElementById("partnerMessage").textContent =
+      "Application form ready! Secure submission will be connected in a later part.";
+  };
+})();
+</script>
+
+  
+<!-- PUBLIC Eats - PART 4: FIREBASE APPLICATIONS -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+(function () {
+  if (!window.firebase || !firebase.apps.length) {
+    console.error("Firebase has not been initialized.");
+    return;
+  }
+
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  async function saveApplication(type, form, messageId) {
+    const message = document.getElementById(messageId);
+    const button = form.querySelector("button[type='submit']");
+
+    if (!auth.currentUser) {
+      message.textContent = "Please log in before submitting.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Submitting application...";
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      await db.collection("applications").add({
+        type: type,
+        details: data,
+        userId: auth.currentUser.uid,
+        email: auth.currentUser.email || "",
+        status: "pending",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      message.textContent =
+        "Application submitted! It is waiting for admin review.";
+
+      form.reset();
+
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        "Could not submit. Firebase security rules may need configuration.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  const sellerForm = document.getElementById("sellerForm");
+  const partnerForm = document.getElementById("partnerForm");
+
+  if (sellerForm) {
+    sellerForm.onsubmit = function (event) {
+      event.preventDefault();
+      saveApplication(
+        "seller",
+        sellerForm,
+        "sellerMessage"
+      );
+    };
+  }
+
+  if (partnerForm) {
+    partnerForm.onsubmit = function (event) {
+      event.preventDefault();
+      saveApplication(
+        "delivery_partner",
+        partnerForm,
+        "partnerMessage"
+      );
+    };
+  }
+})();
+</script>
+
+
+<!-- PUBLIC Eats - PART 5: ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="hidden">
+  <div class="card">
+    <button class="back" onclick="closeAdminDashboard()">
+      ← Back
+    </button>
+
+    <h2>PUBLIC Eats Admin 🛡️</h2>
+    <p>Application review dashboard</p>
+
+    <button class="primary full" onclick="loadApplications()">
+      Refresh Applications
+    </button>
+
+    <p id="adminStatus" class="status">
+      Checking admin access...
+    </p>
+
+    <div id="applicationList"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  const dashboard = document.getElementById("adminDashboard");
+  const status = document.getElementById("adminStatus");
+  const list = document.getElementById("applicationList");
+
+  window.closeAdminDashboard = function () {
+    dashboard.classList.add("hidden");
+  };
+
+  window.openAdminDashboard = async function () {
+    if (!auth.currentUser) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const token = await auth.currentUser.getIdTokenResult();
+
+    if (token.claims.admin !== true) {
+      alert("Access denied. Admin permission required.");
+      return;
+    }
+
+    dashboard.classList.remove("hidden");
+    loadApplications();
+  };
+
+  window.loadApplications = async function () {
+    if (!auth.currentUser) return;
+
+    const token = await auth.currentUser.getIdTokenResult();
+
+    if (token.claims.admin !== true) {
+      status.textContent = "Access denied.";
+      return;
+    }
+
+    status.textContent = "Loading applications...";
+    list.innerHTML = "";
+
+    try {
+      const snapshot = await db.collection("applications")
+        .where("status", "==", "pending")
+        .limit(50)
+        .get();
+
+      if (snapshot.empty) {
+        status.textContent = "No pending applications yet.";
+        return;
+      }
+
+      status.textContent =
+        snapshot.size + " pending application(s)";
+
+      snapshot.forEach(function (doc) {
+        const app = doc.data();
+        const details = app.details || {};
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+          app.type === "seller"
+            ? "🏪 Seller Application"
+            : "🛵 Delivery Partner Application";
+
+        const info = document.createElement("p");
+        info.textContent = Object.entries(details)
+          .map(([key, value]) => key + ": " + value)
+          .join(" | ");
+
+        const pending = document.createElement("p");
+        pending.textContent = "Status: Pending review";
+
+        card.append(heading, info, pending);
+        list.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error(error);
+      status.textContent =
+        "Could not load applications. Check Firestore security rules.";
+    }
+  };
+
+  auth.onAuthStateChanged(async function (user) {
+    if (!user) return;
+
+    try {
+      const token = await user.getIdTokenResult();
+
+      if (token.claims.admin === true) {
+        const home = document.getElementById("customerHome");
+
+        if (home && !document.getElementById("adminAccessButton")) {
+          const button = document.createElement("button");
+          button.id = "adminAccessButton";
+          button.className = "primary full";
+          button.textContent = "Open Admin Dashboard";
+          button.onclick = openAdminDashboard;
+          home.appendChild(button);
+        }
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  });
+})();
+</script>
+
+
+<!-- PUBLIC Eats - PART 6: APPLICATION REVIEW -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+
+<script>
+(function () {
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const functions = firebase.functions();
+
+  window.loadApplications = async function () {
+    const status = document.getElementById("adminStatus");
+    const list = document.getElementById("applicationList");
+
+    if (!auth.currentUser) {
+      status.textContent = "Please log in.";
+      return;
+    }
+
+    const token = await auth.currentUser.getIdTokenResult();
+
+    if (token.claims.admin !== true) {
+      status.textContent = "Access denied.";
+      return;
+    }
+
+    status.textContent = "Loading applications...";
+    list.innerHTML = "";
+
+    try {
+      const snapshot = await db.collection("applications")
+        .where("status", "==", "pending")
+        .limit(50)
+        .get();
+
+      if (snapshot.empty) {
+        status.textContent = "No pending applications.";
+        return;
+      }
+
+      status.textContent =
+        snapshot.size + " application(s) awaiting review.";
+
+      snapshot.forEach(function (doc) {
+        const app = doc.data();
+        const details = app.details || {};
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = app.type === "seller"
+          ? "🏪 Seller Application"
+          : "🛵 Delivery Partner Application";
+
+        const info = document.createElement("p");
+        info.textContent = Object.entries(details)
+          .map(([key, value]) => key + ": " + value)
+          .join(" | ");
+
+        const approve = document.createElement("button");
+        approve.className = "primary full";
+        approve.textContent = "Approve";
+
+        const reject = document.createElement("button");
+        reject.className = "secondary full";
+        reject.textContent = "Reject";
+
+        const result = document.createElement("p");
+        result.className = "status";
+
+        approve.onclick = function () {
+          review(doc.id, "approve", result, approve, reject);
+        };
+
+        reject.onclick = function () {
+          review(doc.id, "reject", result, approve, reject);
+        };
+
+        card.append(
+          heading, info, approve, reject, result
+        );
+
+        list.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error(error);
+      status.textContent =
+        "Unable to load applications. Check Firebase permissions.";
+    }
+  };
+
+  async function review(id, decision, result, approve, reject) {
+    if (!auth.currentUser) return;
+
+    const token = await auth.currentUser.getIdTokenResult();
+
+    if (token.claims.admin !== true) {
+      result.textContent = "Admin permission required.";
+      return;
+    }
+
+    if (!confirm("Are you sure you want to " + decision + " this application?")) {
+      return;
+    }
+
+    approve.disabled = true;
+    reject.disabled = true;
+    result.textContent = "Processing...";
+
+    try {
+      const reviewApplication =
+        functions.httpsCallable("reviewApplication");
+
+      await reviewApplication({
+        applicationId: id,
+        decision: decision
+      });
+
+      result.textContent =
+        "Application " + decision + "d successfully.";
+
+      loadApplications();
+
+    } catch (error) {
+      console.error(error);
+      result.textContent =
+        "Backend not ready yet. Ask an administrator to configure the secure review function.";
+
+      approve.disabled = false;
+      reject.disabled = false;
+    }
+  }
+})();
+</script>
+
+  
+<!-- PUBLIC Eats - PART 7: SELLER DASHBOARD -->
+
+<section id="sellerDashboard" class="hidden">
+  <div class="card">
+    <h2>🏪 Seller Dashboard</h2>
+    <p>Manage your PUBLIC Eats shop.</p>
+
+    <p id="sellerAccessStatus" class="status">
+      Checking seller access...
+    </p>
+
+    <div id="sellerTools" class="hidden">
+      <h3>Add a dish</h3>
+
+      <form id="dishForm">
+        <label>Dish name</label>
+        <input id="dishName" required maxlength="60"
+          placeholder="Example: Veg Fried Rice">
+
+        <label>Description</label>
+        <textarea id="dishDescription" required
+          placeholder="Describe your dish"></textarea>
+
+        <label>Price (₹)</label>
+        <input id="dishPrice" type="number"
+          min="1" step="1" required>
+
+        <label>Calories (kcal)</label>
+        <input id="dishCalories" type="number"
+          min="0" required>
+
+        <button class="primary full" type="submit">
+          Add Dish
+        </button>
+      </form>
+
+      <div class="divider"></div>
+
+      <h3>Your dishes</h3>
+      <p id="dishCount">0 / 70 dishes</p>
+      <div id="dishList"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const auth = firebase.auth();
+
+  const dashboard =
+    document.getElementById("sellerDashboard");
+
+  const status =
+    document.getElementById("sellerAccessStatus");
+
+  const tools =
+    document.getElementById("sellerTools");
+
+  const form =
+    document.getElementById("dishForm");
+
+  const list =
+    document.getElementById("dishList");
+
+  const count =
+    document.getElementById("dishCount");
+
+  let dishes = [];
+
+  window.openSellerDashboard = async function () {
+    dashboard.classList.remove("hidden");
+    tools.classList.add("hidden");
+
+    if (!auth.currentUser) {
+      status.textContent = "Please log in first.";
+      return;
+    }
+
+    try {
+      const token = await auth.currentUser.getIdTokenResult();
+
+      if (token.claims.seller !== true) {
+        status.textContent =
+          "Access denied. Only approved sellers can enter.";
+        return;
+      }
+
+      status.textContent = "Seller access verified.";
+      tools.classList.remove("hidden");
+
+    } catch (error) {
+      status.textContent = "Could not verify seller access.";
+    }
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (dishes.length >= 70) {
+      alert("Maximum limit: 70 dishes.");
+      return;
+    }
+
+    const dish = {
+      name: document.getElementById("dishName").value.trim(),
+      description:
+        document.getElementById("dishDescription").value.trim(),
+      price: Number(document.getElementById("dishPrice").value),
+      calories:
+        Number(document.getElementById("dishCalories").value),
+      available: true
+    };
+
+    if (!dish.name || !dish.description ||
+        dish.price <= 0 || dish.calories < 0) {
+      alert("Please enter valid dish details.");
+      return;
+    }
+
+    dishes.push(dish);
+    form.reset();
+    renderDishes();
+  });
+
+  function renderDishes() {
+    list.innerHTML = "";
+    count.textContent = dishes.length + " / 70 dishes";
+
+    dishes.forEach(function (dish, index) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = dish.name;
+
+      const description = document.createElement("p");
+      description.textContent = dish.description;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "₹" + dish.price + " | " + dish.calories + " kcal";
+
+      const toggle = document.createElement("button");
+      toggle.className = "secondary full";
+      toggle.textContent = dish.available
+        ? "Available: ON"
+        : "Available: OFF";
+
+      toggle.onclick = function () {
+        dish.available = !dish.available;
+        renderDishes();
+      };
+
+      card.append(heading, description, details, toggle);
+      list.appendChild(card);
+    });
+  }
+})();
+</script>
+
+  
+<!-- PUBLIC Eats - PART 8: FIRESTORE DISH STORAGE -->
+
+<script>
+(function () {
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  const form = document.getElementById("dishForm");
+  const list = document.getElementById("dishList");
+  const count = document.getElementById("dishCount");
+  const status = document.getElementById("sellerAccessStatus");
+
+  const dishCollection = function (uid) {
+    return db.collection("sellerShops")
+      .doc(uid)
+      .collection("dishes");
+  };
+
+  async function checkSeller() {
+    if (!auth.currentUser) {
+      throw new Error("Please log in first.");
+    }
+
+    const token = await auth.currentUser.getIdTokenResult();
+
+    if (token.claims.seller !== true) {
+      throw new Error("Approved seller access is required.");
+    }
+
+    return auth.currentUser.uid;
+  }
+
+  async function loadDishes() {
+    const uid = await checkSeller();
+
+    const snapshot = await dishCollection(uid)
+      .orderBy("createdAt", "desc")
+      .get();
+
+    list.innerHTML = "";
+    count.textContent = snapshot.size + " / 70 dishes";
+
+    snapshot.forEach(function (doc) {
+      const dish = doc.data();
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = dish.name;
+
+      const description = document.createElement("p");
+      description.textContent = dish.description;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "₹" + dish.price + " | " + dish.calories + " kcal";
+
+      const toggle = document.createElement("button");
+      toggle.className = "secondary full";
+      toggle.textContent = dish.available
+        ? "Available: ON"
+        : "Available: OFF";
+
+      toggle.onclick = async function () {
+        toggle.disabled = true;
+
+        try {
+          await dishCollection(uid).doc(doc.id).update({
+            available: !dish.available
+          });
+
+          await loadDishes();
+        } catch (error) {
+          alert("Could not update availability.");
+          toggle.disabled = false;
+        }
+      };
+
+      card.append(heading, description, details, toggle);
+      list.appendChild(card);
+    });
+  }
+
+  // Capture the form before Part 7's temporary demo handler.
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const button = form.querySelector("button[type='submit']");
+    button.disabled = true;
+
+    try {
+      const uid = await checkSeller();
+      const collection = dishCollection(uid);
+
+      const existing = await collection.limit(70).get();
+
+      if (existing.size >= 70) {
+        throw new Error("Maximum limit of 70 dishes reached.");
+      }
+
+      const name =
+        document.getElementById("dishName").value.trim();
+
+      const description =
+        document.getElementById("dishDescription").value.trim();
+
+      const price =
+        Number(document.getElementById("dishPrice").value);
+
+      const calories =
+        Number(document.getElementById("dishCalories").value);
+
+      if (!name || !description ||
+          !Number.isFinite(price) || price <= 0 ||
+          !Number.isFinite(calories) || calories < 0) {
+        throw new Error("Please enter valid dish details.");
+      }
+
+      await collection.add({
+        name: name,
+        description: description,
+        price: price,
+        calories: calories,
+        available: true,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      form.reset();
+      status.textContent = "Dish saved successfully!";
+      await loadDishes();
+
+    } catch (error) {
+      console.error(error);
+      status.textContent = error.message ||
+        "Could not save dish. Check Firebase permissions.";
+    } finally {
+      button.disabled = false;
+    }
+  }, true);
+
+  const originalOpen = window.openSellerDashboard;
+
+  window.openSellerDashboard = async function () {
+    if (originalOpen) {
+      await originalOpen();
+    }
+
+    try {
+      await loadDishes();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  };
+})();
+</script>
+
+
+<!-- PUBLIC Eats - PART 10: SHOPPING CART -->
+
+<section id="customerCart" class="hidden">
+  <div class="card">
+    <button class="back" onclick="closeCustomerCart()">
+      ← Back to restaurants
+    </button>
+
+    <h2>Your Cart 🛒</h2>
+    <div id="cartItems"></div>
+
+    <div class="divider"></div>
+
+    <row>
+      **Food total**
+      <spacer/>
+      <strong id="cartTotal">₹0</strong>
+    </row>
+
+    <button class="primary full" onclick="continueToCheckout()">
+      Continue to Checkout
+    </button>
+
+    <p id="cartMessage" class="status"></p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const db = firebase.firestore();
+
+  let cart = [];
+
+  const cartSection =
+    document.getElementById("customerCart");
+
+  const cartItems =
+    document.getElementById("cartItems");
+
+  const cartTotal =
+    document.getElementById("cartTotal");
+
+  const home =
+    document.getElementById("customerHome");
+
+  // Add cart button to customer home.
+  if (home && !document.getElementById("openCartButton")) {
+    const button = document.createElement("button");
+    button.id = "openCartButton";
+    button.className = "secondary full";
+    button.textContent = "🛒 View Cart (0)";
+    button.onclick = openCustomerCart;
+    home.appendChild(button);
+  }
+
+  function updateCartButton() {
+    const button = document.getElementById("openCartButton");
+
+    if (button) {
+      const quantity = cart.reduce(
+        (total, item) => total + item.quantity, 0
+      );
+
+      button.textContent = "🛒 View Cart (" + quantity + ")";
+    }
+  }
+
+  window.addToCart = function (dish, shopId, shopName) {
+    const existing = cart.find(
+      item => item.dishId === dish.id &&
+              item.shopId === shopId
+    );
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        dishId: dish.id,
+        shopId: shopId,
+        shopName: shopName,
+        name: dish.name,
+        price: Number(dish.price),
+        quantity: 1
+      });
+    }
+
+    updateCartButton();
+    alert(dish.name + " added to your cart!");
+  };
+
+  window.openCustomerCart = function () {
+    document.getElementById("customerRestaurants")
+      .classList.add("hidden");
+
+    cartSection.classList.remove("hidden");
+    renderCart();
+  };
+
+  window.closeCustomerCart = function () {
+    cartSection.classList.add("hidden");
+
+    document.getElementById("customerRestaurants")
+      .classList.remove("hidden");
+  };
+
+  window.renderCart = function () {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartItems.textContent = "Your cart is empty.";
+      cartTotal.textContent = "₹0";
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach(function (item, index) {
+      total += item.price * item.quantity;
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = item.name;
+
+      const shop = document.createElement("p");
+      shop.textContent = item.shopName;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "₹" + item.price + " × " + item.quantity;
+
+      const decrease = document.createElement("button");
+      decrease.className = "secondary";
+      decrease.textContent = "−";
+
+      decrease.onclick = function () {
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+          cart.splice(index, 1);
+        }
+
+        renderCart();
+        updateCartButton();
+      };
+
+      const increase = document.createElement("button");
+      increase.className = "secondary";
+      increase.textContent = "+";
+
+      increase.onclick = function () {
+        item.quantity++;
+        renderCart();
+        updateCartButton();
+      };
+
+      const remove = document.createElement("button");
+      remove.className = "secondary";
+      remove.textContent = "Remove";
+
+      remove.onclick = function () {
+        cart.splice(index, 1);
+        renderCart();
+        updateCartButton();
+      };
+
+      card.append(name, shop, price, decrease, increase, remove);
+      cartItems.appendChild(card);
+    });
+
+    cartTotal.textContent = "₹" + total;
+  };
+
+  // Add-to-cart buttons to restaurant menus.
+  window.loadCustomerRestaurants = async function () {
+    const list = document.getElementById("restaurantList");
+    const status = document.getElementById("restaurantStatus");
+
+    list.innerHTML = "";
+    status.textContent = "Loading restaurants...";
+
+    try {
+      const shops = await db.collection("sellerShops")
+        .where("status", "==", "approved")
+        .limit(30)
+        .get();
+
+      if (shops.empty) {
+        status.textContent =
+          "No restaurants available yet. We're waiting for local sellers to join.";
+        return;
+      }
+
+      status.textContent = shops.size + " restaurant(s) found.";
+
+      for (const shopDoc of shops.docs) {
+        const shop = shopDoc.data();
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = shop.shopName || "Restaurant";
+
+        card.appendChild(heading);
+
+        const dishes = await db.collection("sellerShops")
+          .doc(shopDoc.id)
+          .collection("dishes")
+          .where("available", "==", true)
+          .limit(70)
+          .get();
+
+        if (dishes.empty) {
+          const empty = document.createElement("p");
+          empty.textContent = "No available dishes.";
+          card.appendChild(empty);
+        }
+
+        dishes.forEach(function (doc) {
+          const dish = doc.data();
+          dish.id = doc.id;
+
+          const item = document.createElement("div");
+          item.className = "card";
+
+          const name = document.createElement("h4");
+          name.textContent = dish.name;
+
+          const price = document.createElement("p");
+          price.textContent = "₹" + dish.price;
+
+          const add = document.createElement("button");
+          add.className = "primary full";
+          add.textContent = "Add to Cart +";
+
+          add.onclick = function () {
+            addToCart(dish, shopDoc.id, heading.textContent);
+          };
+
+          item.append(name, price, add);
+          card.appendChild(item);
+        });
+
+        list.appendChild(card);
+      }
+
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Could not load restaurants.";
+    }
+  };
+
+  window.continueToCheckout = function () {
+    if (cart.length === 0) {
+      document.getElementById("cartMessage").textContent =
+        "Please add dishes before checkout.";
+      return;
+    }
+
+    window.publicEatsCart = cart.map(item => ({...item}));
+
+    GenUI_placeholder();
+  };
+
+  function GenUI_placeholder() {
+    alert("Cart ready! Checkout is coming in Part 11.");
+  }
+
+})();
+</script>
+
+
+<!-- PUBLIC Eats - PART 11: CHECKOUT -->
+
+<section id="customerCheckout" class="hidden">
+  <div class="card">
+    <button class="back" onclick="closeCheckout()">
+      ← Back to Cart
+    </button>
+
+    <h2>Checkout 📍</h2>
+
+    <form id="checkoutForm">
+      <label>Customer name</label>
+      <input id="checkoutName" required maxlength="80">
+
+      <label>Mobile number</label>
+      <input id="checkoutPhone" type="tel"
+        required maxlength="15" placeholder="Your phone number">
+
+      <label>Delivery address</label>
+      <textarea id="checkoutAddress" required
+        maxlength="500"
+        placeholder="House number, street, area, Chennai"></textarea>
+
+      <label>Landmark</label>
+      <input id="checkoutLandmark" maxlength="120"
+        placeholder="Nearby landmark">
+
+      <div class="divider"></div>
+
+      <h3>Order summary</h3>
+      <div id="checkoutItems"></div>
+
+      <row>
+        Food total
+        <spacer/>
+        <strong id="checkoutFoodTotal">₹0</strong>
+      </row>
+
+      <row>
+        Delivery fee
+        <spacer/>
+        <strong id="checkoutDeliveryFee">₹30</strong>
+      </row>
+
+      <divider/>
+
+      <row>
+        **Grand total**
+        <spacer/>
+        <strong id="checkoutGrandTotal">₹30</strong>
+      </row>
+
+      <div class="divider"></div>
+
+      <h3>Payment method</h3>
+
+      <label>
+        <input type="radio" name="paymentMethod"
+          value="UPI" required>
+        UPI (Google Pay / PhonePe)
+      </label>
+
+      <label>
+        <input type="radio" name="paymentMethod"
+          value="COD">
+        Cash on Delivery
+      </label>
+
+      <button class="primary full" type="submit">
+        Review Order
+      </button>
+    </form>
+
+    <p id="checkoutMessage" class="status"></p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const DELIVERY_FEE = 30;
+
+  const section =
+    document.getElementById("customerCheckout");
+
+  const form =
+    document.getElementById("checkoutForm");
+
+  const message =
+    document.getElementById("checkoutMessage");
+
+  window.closeCheckout = function () {
+    section.classList.add("hidden");
+    document.getElementById("customerCart")
+      .classList.remove("hidden");
+  };
+
+  function getCart() {
+    return window.publicEatsCart || [];
+  }
+
+  window.continueToCheckout = function () {
+    const cart = getCart();
+
+    if (!cart.length) {
+      document.getElementById("cartMessage").textContent =
+        "Your cart is empty.";
+      return;
+    }
+
+    document.getElementById("customerCart")
+      .classList.add("hidden");
+
+    section.classList.remove("hidden");
+
+    let foodTotal = 0;
+    const items = document.getElementById("checkoutItems");
+    items.innerHTML = "";
+
+    cart.forEach(function (item) {
+      foodTotal += Number(item.price) * Number(item.quantity);
+
+      const line = document.createElement("p");
+      line.textContent =
+        item.name + " × " + item.quantity +
+        " = ₹" + (item.price * item.quantity);
+
+      items.appendChild(line);
+    });
+
+    document.getElementById("checkoutFoodTotal")
+      .textContent = "₹" + foodTotal;
+
+    document.getElementById("checkoutDeliveryFee")
+      .textContent = "₹" + DELIVERY_FEE;
+
+    document.getElementById("checkoutGrandTotal")
+      .textContent = "₹" + (foodTotal + DELIVERY_FEE);
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const cart = getCart();
+
+    if (!cart.length) {
+      message.textContent = "Your cart is empty.";
+      return;
+    }
+
+    const method = form.querySelector(
+      'input[name="paymentMethod"]:checked'
+    );
+
+    if (!method) {
+      message.textContent = "Choose a payment method.";
+      return;
+    }
+
+    const foodTotal = cart.reduce(function (sum, item) {
+      return sum + Number(item.price) * Number(item.quantity);
+    }, 0);
+
+    const checkout = {
+      customerName:
+        document.getElementById("checkoutName").value.trim(),
+      phone:
+        document.getElementById("checkoutPhone").value.trim(),
+      address:
+        document.getElementById("checkoutAddress").value.trim(),
+      landmark:
+        document.getElementById("checkoutLandmark").value.trim(),
+      paymentMethod: method.value,
+      foodTotal: foodTotal,
+      deliveryFee: DELIVERY_FEE,
+      grandTotal: foodTotal + DELIVERY_FEE,
+      items: cart
+    };
+
+    window.publicEatsCheckout = checkout;
+
+    message.textContent =
+      "Order review ready! Payment method: " +
+      checkout.paymentMethod +
+      ". Continue to Part 12 for the payment screen.";
+  });
+})();
+</script>
+
+<!-- PUBLIC Eats - PART 12: PAYMENT PAGE -->
+
+<section id="customerPayment" class="hidden">
+  <div class="card">
+    <button class="back" onclick="backToCheckout()">
+      ← Back to Checkout
+    </button>
+
+    <h2>Secure Payment 💳</h2>
+    <p>Complete your PUBLIC Eats order.</p>
+
+    <div class="card">
+      <p>Order amount</p>
+      <h1 id="paymentAmount">₹0</h1>
+      <p id="paymentMethodText">Payment method</p>
+    </div>
+
+    <div id="upiPaymentBox" class="card hidden">
+      <h3>Pay using UPI</h3>
+      <p>Google Pay, PhonePe or another UPI app.</p>
+
+      <div class="card">
+        <h2>UPI</h2>
+        <p>Secure payment through an approved gateway.</p>
+      </div>
+
+      <button class="primary full" onclick="startUPIDemo()">
+        Continue with UPI
+      </button>
+    </div>
+
+    <div id="codPaymentBox" class="card hidden">
+      <h3>Cash on Delivery</h3>
+      <p>Pay the delivery partner when your order arrives.</p>
+
+      <button class="primary full" onclick="startCODDemo()">
+        Confirm COD Selection
+      </button>
+    </div>
+
+    <p id="paymentMessage" class="status">
+      Waiting for payment selection...
+    </p>
+
+    <p class="small">
+      Prototype only. No payment is processed and no order
+      is placed from this screen.
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const checkoutSection =
+    document.getElementById("customerCheckout");
+
+  const paymentSection =
+    document.getElementById("customerPayment");
+
+  const form =
+    document.getElementById("checkoutForm");
+
+  const message =
+    document.getElementById("paymentMessage");
+
+  function showPayment() {
+    const cart = window.publicEatsCart || [];
+
+    if (!cart.length) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    const method = form.querySelector(
+      'input[name="paymentMethod"]:checked'
+    );
+
+    if (!method) {
+      document.getElementById("checkoutMessage").textContent =
+        "Please choose UPI or COD.";
+      return;
+    }
+
+    const foodTotal = cart.reduce(function (sum, item) {
+      return sum + Number(item.price) * Number(item.quantity);
+    }, 0);
+
+    const deliveryFee = 30;
+
+    window.publicEatsCheckout = {
+      customerName:
+        document.getElementById("checkoutName").value.trim(),
+      phone:
+        document.getElementById("checkoutPhone").value.trim(),
+      address:
+        document.getElementById("checkoutAddress").value.trim(),
+      landmark:
+        document.getElementById("checkoutLandmark").value.trim(),
+      paymentMethod: method.value,
+      foodTotal: foodTotal,
+      deliveryFee: deliveryFee,
+      grandTotal: foodTotal + deliveryFee,
+      items: cart
+    };
+
+    document.getElementById("paymentAmount").textContent =
+      "₹" + (foodTotal + deliveryFee);
+
+    document.getElementById("paymentMethodText").textContent =
+      "Selected: " + method.value;
+
+    document.getElementById("upiPaymentBox")
+      .classList.toggle("hidden", method.value !== "UPI");
+
+    document.getElementById("codPaymentBox")
+      .classList.toggle("hidden", method.value !== "COD");
+
+    message.textContent =
+      "Review your payment method.";
+
+    checkoutSection.classList.add("hidden");
+    paymentSection.classList.remove("hidden");
+  }
+
+  // Intercept Part 11 checkout submission.
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    if (!form.reportValidity()) return;
+
+    showPayment();
+  }, true);
+
+  window.backToCheckout = function () {
+    paymentSection.classList.add("hidden");
+    checkoutSection.classList.remove("hidden");
+  };
+
+  window.startUPIDemo = function () {
+    message.textContent =
+      "UPI gateway is not connected yet. No money has been charged.";
+  };
+
+  window.startCODDemo = function () {
+    message.textContent =
+      "COD selected! This is a demo only. Your order has not been placed.";
+  };
+
+})();
+</script>
+  
+  
+  
+  
+  
+
