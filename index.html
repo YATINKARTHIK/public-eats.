@@ -1,1 +1,167 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC Eats</title>
+<style>
+body{margin:0;background:#f7f9fc;color:#172b4d;font-family:Arial}
+header{background:white;padding:18px;font-size:23px;font-weight:bold}
+header span{color:#ff6b1a}
+main{max-width:450px;margin:auto;padding:22px}
+h1{font-size:29px}
+p{color:#78849a;line-height:1.5}
+.card{background:white;border:1px solid #e8edf5;border-radius:17px;padding:18px;margin:13px 0}
+button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#315ef4;color:white;font-size:16px;font-weight:bold}
+input{width:100%;padding:13px;box-sizing:border-box;margin:8px 0 14px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.portal{background:white;color:#172b4d;border:1px solid #e8edf5;text-align:left}
+.hidden{display:none}
+.back{background:transparent;color:#315ef4;text-align:left}
+</style>
+</head>
+<body>
+<header>🛍️ PUBLIC <span>Eats</span></header>
+<main>
+
+<section id="welcome">
+<h1>Welcome to PUBLIC Eats!</h1>
+<p>Order local. Eat happy. Delivered to you.</p>
+<h2>Continue as</h2>
+<button class="portal" onclick="show('customer')">🛍️ Customer</button>
+<button class="portal" onclick="show('seller')">🏪 Seller</button>
+<button class="portal" onclick="show('partner')">🛵 Delivery Partner</button>
+</section>
+
+<section id="customer" class="hidden">
+<button class="back" onclick="show('welcome')">← Back</button>
+<div class="card">
+<h1>Customer login</h1>
+<button onclick="googleLogin()">Continue with Google</button>
+<p>Or login with phone number</p>
+<input id="phone" placeholder="+91 phone number">
+<div id="recaptcha-container"></div>
+<button onclick="sendOTP()">Send OTP</button>
+<input id="otp" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+<p id="customerMessage"></p>
+</div>
+</section>
+
+<section id="seller" class="hidden">
+<button class="back" onclick="show('welcome')">← Back</button>
+<div class="card">
+<h1>Seller login</h1>
+<input id="sellerEmail" placeholder="Seller email">
+<input id="sellerPassword" type="password" placeholder="Password">
+<button onclick="staffLogin('seller')">Login</button>
+<p id="sellerMessage"></p>
+</div>
+</section>
+
+<section id="partner" class="hidden">
+<button class="back" onclick="show('welcome')">← Back</button>
+<div class="card">
+<h1>Delivery Partner login</h1>
+<input id="partnerEmail" placeholder="Partner email">
+<input id="partnerPassword" type="password" placeholder="Password">
+<button onclick="staffLogin('partner')">Login</button>
+<p id="partnerMessage"></p>
+</div>
+</section>
+
+<section id="home" class="hidden">
+<h1>Explore</h1>
+<div class="card">
+<h2>No restaurants available yet 🍽️</h2>
+<p>We're waiting for local sellers to join PUBLIC Eats.</p>
+</div>
+<button onclick="logout()">Logout</button>
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+apiKey:"AIzaSyAHg3Da1O3EruGNPuzap-8gl8H7KVf5oMI",
+authDomain:"public-eats.firebaseapp.com",
+databaseURL:"https://public-eats-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"public-eats",
+storageBucket:"public-eats.firebasestorage.app",
+messagingSenderId:"1036315188365",
+appId:"1:1036315188365:web:3b4a176b8ba7c0358c96c4",
+measurementId:"G-9W761PBV7M"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+async function googleLogin(){
+try{
+const provider=new firebase.auth.GoogleAuthProvider();
+await auth.signInWithRedirect(provider);
+}catch(e){
+document.getElementById('customerMessage').textContent=e.message;
+}
+}
+
+let confirmationResult;
+let verifier;
+
+async function sendOTP(){
+try{
+const phone=document.getElementById('phone').value.trim();
+if(!verifier){
+verifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'});
+}
+await verifier.render();
+confirmationResult=await auth.signInWithPhoneNumber(phone,verifier);
+document.getElementById('customerMessage').textContent="OTP sent!";
+}catch(e){
+document.getElementById('customerMessage').textContent=e.message;
+}
+}
+
+async function verifyOTP(){
+try{
+await confirmationResult.confirm(document.getElementById('otp').value);
+show('home');
+}catch(e){
+document.getElementById('customerMessage').textContent=e.message;
+}
+}
+
+async function staffLogin(role){
+const email=document.getElementById(role+'Email').value.trim();
+const password=document.getElementById(role+'Password').value;
+try{
+await auth.signInWithEmailAndPassword(email,password);
+document.getElementById(role+'Message').textContent="Login verified. Role access is not configured yet.";
+await auth.signOut();
+}catch(e){
+document.getElementById(role+'Message').textContent=e.message;
+}
+}
+
+async function logout(){
+await auth.signOut();
+show('welcome');
+}
+
+auth.getRedirectResult().then(result=>{
+if(result.user)show('home');
+}).catch(e=>{
+document.getElementById('customerMessage').textContent=e.message;
+});
+</script>
+</body>
+</html>
